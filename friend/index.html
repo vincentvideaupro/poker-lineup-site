@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>A friend invited you – Poker Lineup</title>
+  <meta name="description" content="See how much your friends play, and let them see you.">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#080d12">
+  <!-- Aperçu du lien dans un message : le même pour toutes les invitations. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Poker Lineup">
+  <meta property="og:title" content="A friend invited you">
+  <meta property="og:description" content="Follow each other's poker sessions on Poker Lineup.">
+  <meta property="og:image" content="https://poker-lineup.com/friend/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <!-- Page à part, sans style.css : couleurs de l'app (src/styles.css du dépôt poker-lineup), comme son écran d'invitation. -->
+  <style>
+    @font-face { font-family: "Archivo"; font-weight: 400 800; font-display: swap; src: url("/fonts/archivo-latin.woff2") format("woff2"); }
+    :root {
+      --bg: oklch(0.156 0.013 252); --surface: oklch(0.196 0.014 252); --border: oklch(1 0 0 / 7%);
+      --text: oklch(0.948 0.012 85); --muted: oklch(0.760 0.012 252); --jade: oklch(0.740 0.110 174);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { min-height: 100svh; display: flex; justify-content: center; background: var(--bg); color: var(--text);
+      font-family: "Archivo", ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+      padding: calc(64px + env(safe-area-inset-top)) 24px calc(32px + env(safe-area-inset-bottom)); }
+    main { width: 100%; max-width: 342px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    img { width: 72px; height: 72px; border-radius: 16px; box-shadow: 0 1px 2px rgba(0,0,0,.5), 0 10px 24px rgba(0,0,0,.35); }
+    h1 { margin-top: 24px; font-size: 24px; line-height: 30px; font-weight: 600; text-wrap: balance; }
+    .lead { margin-top: 8px; font-size: 15px; line-height: 22px; color: var(--muted); text-wrap: balance; }
+    ul { width: 100%; margin-top: 32px; padding: 20px; display: flex; flex-direction: column; gap: 16px; list-style: none; text-align: left;
+      font-size: 15px; line-height: 22px; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: 16px; }
+    strong { display: block; font-weight: 600; color: var(--text); }
+    .open { display: flex; align-items: center; justify-content: center; width: 100%; height: 52px; margin-top: 24px; border-radius: 999px;
+      font-size: 16px; font-weight: 600; color: var(--text); text-decoration: none;
+      background: linear-gradient(to bottom, oklch(0.500 0.082 174), oklch(0.420 0.072 174)); border: 1px solid color-mix(in oklch, var(--jade) 55%, black);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 1px 2px rgba(0,0,0,.6), 0 8px 16px -4px rgba(0,0,0,.55); }
+    .open:active { opacity: .8; }
+    .small { margin-top: 14px; font-size: 14px; line-height: 20px; color: var(--muted); }
+    .help { width: 100%; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 15px; line-height: 22px; color: var(--muted); text-wrap: pretty; }
+    footer { margin-top: 32px; font-size: 14px; line-height: 20px; }
+    footer a { display: inline-block; padding: 12px; color: var(--muted); }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+<main>
+  <img src="/logo.svg" alt="Poker Lineup" width="72" height="72">
+
+  <div id="invite" hidden>
+    <h1>A friend invited you</h1>
+    <p class="lead">Follow each other's sessions on Poker Lineup.</p>
+    <ul>
+      <li><strong>You both see</strong>Hours played, and the last 5 sessions: day, stake, length.</li>
+      <li><strong>Only if you choose to</strong>What you won or lost.</li>
+      <li><strong>Never shown</strong>Rooms, players, notes, hands.</li>
+    </ul>
+    <a class="open" id="open" href="/">Open Poker Lineup</a>
+    <p class="small">For one person. Works for 7 days.</p>
+    <!-- À changer le jour de la sortie : liens vers l'App Store et Google Play. -->
+    <p class="help"><strong>Don't have the app yet?</strong>It is not in the stores yet: ask your friend how to get it. Once it is on your phone, open this link again.</p>
+  </div>
+
+  <div id="broken">
+    <h1>This link is incomplete</h1>
+    <p class="lead">Ask your friend to send the invite again.</p>
+  </div>
+
+  <footer><a href="/">poker-lineup.com</a></footer>
+</main>
+<script>
+  // Le code de l'invitation est après « # » : il n'est jamais envoyé au site. Le bouton le passe à l'app (src/lib/friends.ts, codeOfUrl).
+  function show() {
+    var code = /^#([0-9a-f]{32})$/.exec(location.hash);
+    document.getElementById("invite").hidden = !code;
+    document.getElementById("broken").hidden = !!code;
+    if (code) document.getElementById("open").href = "com.pokerlineup://friend?c=" + code[1];
+  }
+  show();
+  addEventListener("hashchange", show);
+</script>
+</body>
+</html>
